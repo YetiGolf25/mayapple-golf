@@ -30,10 +30,12 @@
     var canvas = document.getElementById("unity-canvas");
     // Keep iPhone Safari from scrolling or zooming while you swing.
     ["touchmove", "gesturestart"].forEach(function (e) { document.addEventListener(e, function (ev) { ev.preventDefault(); }, { passive: false }); });
+    // Build stamp, filled in at publish: new builds never mix with a browser's cached older files.
+    var V = "?v=202612161953";
     var config = {
-      dataUrl: "Build/web.data.unityweb",
-      frameworkUrl: "Build/web.framework.js.unityweb",
-      codeUrl: "Build/web.wasm.unityweb",
+      dataUrl: "Build/web.data.unityweb" + V,
+      frameworkUrl: "Build/web.framework.js.unityweb" + V,
+      codeUrl: "Build/web.wasm.unityweb" + V,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "USAG Studios",
       productName: "Mayapple Golf",
@@ -43,7 +45,7 @@
       showBanner: function (msg, type) { if (type === "error") document.getElementById("err").textContent = msg; },
     };
     var s = document.createElement("script");
-    s.src = "Build/web.loader.js";
+    s.src = "Build/web.loader.js" + V;
     s.onload = function () {
       createUnityInstance(canvas, config, function (p) { document.getElementById("fill").style.width = (100 * p) + "%"; })
         .then(function () { document.getElementById("loading").style.display = "none"; })
